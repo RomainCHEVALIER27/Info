@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Hardware Collect - Dashboard Final</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        :root {
+            --neon-green: #00E676; 
+            --dark-bg: #080C14;
+            --panel-bg: #0C121D;
+            --adrn-blue: #00D4FF;
+            --alert-red: #FF3D00;
+            --text-gray: #8B95A5;
+        }
+
+        body { 
+            background: var(--dark-bg); 
+            color: #FFFFFF; 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            margin: 0; 
+            height: 100vh; 
+            display: grid;
+            grid-template-columns: 35% 65%; /* Structure principale */
+            overflow: hidden; 
+        }
+
+        /* BARRE LATÉRALE : Elle touche les bords haut, bas et gauche */
+        .sidebar {
+            background: var(--panel-bg);
+            border-right: 4px solid var(--neon-green);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+            height: 100vh;
+        }
+
+        .logo-box {
+            font-size: 3vw;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+        .logo-box span { color: var(--neon-green); }
+
+        .qr-container {
+            background: #FFFFFF;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .scan-me {
+            font-size: 1.4vw;
+            color: var(--neon-green);
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .email-box {
+            font-size: 0.85vw;
+            color: var(--text-gray);
+            font-family: monospace;
+            border-top: 1px solid #334455;
+            padding-top: 15px;
+            width: 100%;
+        }
+
+        /* CONTENU DE DROITE : Avec une marge de sécurité à droite */
+        .main-content {
+            position: relative;
+            overflow: hidden;
+            padding-right: 8%; /* MARGE DE SÉCURITÉ À DROITE UNIQUEMENT */
+            padding-left: 40px;
+        }
+
+        .scroll-engine {
+            position: absolute;
+            width: calc(100% - 100px);
+            animation: scroll-vertical 25s linear infinite;
+        }
+
+        @keyframes scroll-vertical {
+            0% { transform: translateY(100vh); }
+            100% { transform: translateY(-150%); }
+        }
+
+        .info-block {
+            margin-bottom: 60px;
+        }
+
+        .label-row {
+            display: flex;
+            align-items: center;
+            font-size: 1.1vw;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .square {
+            width: 12px;
+            height: 12px;
+            margin-right: 12px;
+        }
+
+        .content-area {
+            font-size: 3vw; 
+            font-weight: 800;
+            line-height: 1.1;
+            padding-left: 20px;
+            border-left: 8px solid;
+            word-wrap: break-word;
+        }
+
+        .color-green { color: var(--neon-green); }
+        .bg-green { background-color: var(--neon-green); }
+        .border-green { border-color: var(--neon-green); }
+        .color-blue { color: var(--adrn-blue); }
+        .bg-blue { background-color: var(--adrn-blue); }
+        .border-blue { border-color: var(--adrn-blue); }
+        .color-red { color: var(--alert-red); }
+        .bg-red { background-color: var(--alert-red); }
+        .border-red { border-color: var(--alert-red); }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo-box">HARDWARE<br><span>COLLECT</span></div>
+        <div id="qrcode" class="qr-container"></div>
+        <div class="scan-me">SCANNEZ POUR<br>NOUS CONTACTER</div>
+        <div class="email-box">hardwarecollect.clg@asso-croizat.org</div>
+    </div>
+
+    <div class="main-content">
+        <div class="scroll-engine">
+            
+            <div class="info-block">
+                <div class="label-row color-green"><div class="square bg-green"></div>MISSION ÉCORESPONSABLE</div>
+                <div class="content-area border-green">COLLECTE ET RECYCLAGE D'ÉQUIPEMENTS NUMÉRIQUES</div>
+            </div>
+
+            <div class="info-block">
+                <div class="label-row color-blue"><div class="square bg-blue"></div>FORMATION ADRN</div>
+                <div class="content-area border-blue">SUPPORT PÉDAGOGIQUE POUR L'APPRENTISSAGE TECHNIQUE</div>
+            </div>
+
+            <div class="info-block">
+                <div class="label-row color-green"><div class="square bg-green"></div>ÉQUIPEMENTS ACCEPTÉS</div>
+                <div class="content-area border-green">ORDINATEURS, SMARTPHONES, TABLETTES ET COMPOSANTS ÉLECTRONIQUES</div>
+            </div>
+
+            <div class="info-block">
+                <div class="label-row color-red"><div class="square bg-red"></div>REFUSÉS</div>
+                <div class="content-area border-red">ÉCRANS, TV ET UNITÉS CENTRALES</div>
+            </div>
+
+            <div class="info-block">
+                <div class="label-row color-green"><div class="square bg-green"></div>CONSIGNE DE DÉPÔT</div>
+                <div class="content-area border-green">MERCI DE REMPLIR LA FEUILLE DE DÉCHARGE LORS DE VOTRE DON</div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        var qsize = window.innerWidth * 0.11;
+        new QRCode(document.getElementById("qrcode"), {
+            text: "mailto:hardwarecollect.clg@asso-croizat.org",
+            width: qsize,
+            height: qsize
+        });
+    </script>
+</body>
+</html>
